@@ -1,0 +1,1346 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ST Machine Barber Studio · Oak Cliff, Dallas</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0a0a0a;
+  --bg-2: #131313;
+  --bg-3: #1a1a1a;
+  --line: #242424;
+  --line-2: #2e2e2e;
+  --ink: #f5f1e8;
+  --ink-2: #b8b2a4;
+  --ink-3: #6f6a5e;
+  --gold: #c8a35b;
+  --gold-2: #e0bd76;
+  --gold-soft: #8a6f3a;
+  --danger: #c44;
+  --ok: #6aa55a;
+  --grain-opacity: .04;
+
+  --display: "Bebas Neue", "Anton", Impact, sans-serif;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+}
+
+[data-theme="light"] {
+  --bg: #f4ede0;
+  --bg-2: #ebe2cf;
+  --bg-3: #e0d4bb;
+  --line: #d6c9ad;
+  --line-2: #c8b994;
+  --ink: #161208;
+  --ink-2: #4a4434;
+  --ink-3: #7a7259;
+  --gold: #8a6f3a;
+  --gold-2: #6e5728;
+  --gold-soft: #c8a35b;
+  --grain-opacity: .06;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+body { overflow-x: hidden; transition: background-color .4s ease, color .4s ease; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, select, textarea { font-family: inherit; }
+
+::selection { background: var(--gold); color: #0a0a0a; }
+
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.8'/></svg>");
+  mix-blend-mode: overlay;
+}
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 28px; height: 1px;
+  background: var(--gold);
+  display: inline-block;
+}
+
+.h-display {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: .01em;
+  line-height: .92;
+  text-transform: uppercase;
+}
+
+.h-serif {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 28px;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: #0a0a0a;
+  transition: all .25s ease;
+  cursor: pointer;
+}
+.btn:hover {
+  background: var(--gold-2);
+  border-color: var(--gold-2);
+  transform: translateY(-1px);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-2);
+}
+.btn--ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: transparent;
+  transform: translateY(-1px);
+}
+.btn--block { width: 100%; justify-content: center; }
+
+.section {
+  padding: 120px 48px;
+  position: relative;
+}
+@media (max-width: 720px) { .section { padding: 80px 20px; } }
+
+.container { max-width: 1280px; margin: 0 auto; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+#boot {
+  position: fixed; inset: 0;
+  background: #0a0a0a;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10000;
+  transition: opacity .5s ease;
+}
+#boot .b-mark {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 48px;
+  letter-spacing: .12em;
+  color: var(--gold);
+  position: relative;
+}
+#boot .b-mark::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -8px;
+  height: 2px;
+  width: 0;
+  background: var(--gold);
+  animation: load 1.2s ease forwards;
+}
+@keyframes load { to { width: 100%; } }
+#boot.gone { opacity: 0; pointer-events: none; }
+
+.divider-row {
+  display: flex; align-items: center; gap: 16px;
+  color: var(--ink-3);
+  font-size: 11px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+}
+.divider-row::before, .divider-row::after {
+  content: ""; flex: 1; height: 1px;
+  background: var(--line);
+}
+</style>
+</head>
+<body data-theme="dark">
+
+<div id="boot"><div class="b-mark">ST·MACHINE</div></div>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel">
+// ─── DATA ───────────────────────────────────────────────────────────────────
+const BUSINESS = {
+  name: "ST Machine",
+  fullName: "ST Machine Barber Studio",
+  tagline: "Cortes que mandan. Estilo que pega.",
+  subTagline: "Barbería de barrio, navaja afilada, ojo entrenado.",
+  est: "EST. 2019",
+  city: "Oak Cliff",
+  region: "Dallas, Texas",
+  address: "418 N Bishop Ave, Dallas, TX 75208",
+  phone: "+1 (214) 555-0142",
+  phoneRaw: "12145550142",
+  whatsapp: "12145550142",
+  email: "hola@stmachine.studio",
+  instagram: "@stmachine.barberstudio",
+  instagramUrl: "https://instagram.com/",
+};
+
+const BARBER = {
+  name: "Christopher",
+  fullName: "Christopher Reyes",
+  alias: '"Chris the Cut"',
+  years: 11,
+  origin: "Oak Cliff, Dallas",
+  specialties: ["Skin Fade", "Beard Sculpt", "Line-Up", "Hair Design", "Hot Towel Shave"],
+  bio: [
+    "Empecé cortando en la cocina de mi abuela con una máquina prestada y mucha paciencia. Once años después, la máquina es mía y la silla está siempre llena.",
+    "ST Machine nace en Oak Cliff porque aquí crecí: barrio, cumbia, taquerías y gente que se merece verse bien sin pretender ser otro. No hago estilos de revista — hago tu estilo, afilado.",
+  ],
+  certs: ["Texas Barber License #45221", "Andis Educator 2023", "Wahl Pro Team"],
+  photo: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=900&q=80&auto=format&fit=crop",
+};
+
+const SERVICES = [
+  { id: "classic",  name: "Corte Clásico",        desc: "Tijera y máquina. Limpio, atemporal, sin escándalo.",     duration: 30, price: 30 },
+  { id: "fade",     name: "Skin Fade",             desc: "Degradado a piel, transiciones quirúrgicas.",              duration: 45, price: 40, popular: true },
+  { id: "combo",    name: "Corte + Barba",         desc: "El paquete completo. Te vas otro hombre.",                duration: 60, price: 55, popular: true },
+  { id: "shave",    name: "Afeitado Tradicional",  desc: "Toalla caliente, navaja, aceites. Ritual.",               duration: 45, price: 38 },
+  { id: "design",   name: "Diseño Personalizado",  desc: "Líneas, partes, lo que traigas en la cabeza.",            duration: 60, price: 50 },
+  { id: "premium",  name: "Servicio Premium",      desc: "Corte + barba + mascarilla + masaje + bebida. Una hora pa' ti.", duration: 75, price: 75 },
+];
+
+const GALLERY = [
+  { src: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=80&auto=format&fit=crop", tag: "Skin Fade",  caption: "Mid skin fade · viernes" },
+  { src: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&q=80&auto=format&fit=crop", tag: "Beard",      caption: "Beard sculpt · navaja" },
+  { src: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=900&q=80&auto=format&fit=crop", tag: "Texture",    caption: "Texture crop" },
+  { src: "https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=900&q=80&auto=format&fit=crop", tag: "Classic",    caption: "Side part clásico" },
+  { src: "https://images.unsplash.com/photo-1503443207922-dff7d543fd0e?w=900&q=80&auto=format&fit=crop", tag: "Line-up",    caption: "Line-up perfecto" },
+  { src: "https://images.unsplash.com/photo-1622288432450-277d0fef5ed6?w=900&q=80&auto=format&fit=crop", tag: "Shave",      caption: "Hot towel shave" },
+  { src: "https://images.unsplash.com/photo-1622296089863-eb7fc530daa8?w=900&q=80&auto=format&fit=crop", tag: "Design",     caption: "Diseño con líneas" },
+  { src: "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=900&q=80&auto=format&fit=crop", tag: "Pompadour",  caption: "Pomp moderno" },
+];
+
+const REVIEWS = [
+  { name: "Marcus Johnson", handle: "@marcus.j", initials: "MJ", when: "hace 2 semanas", stars: 5,
+    text: "Llevo 3 años yendo con Chris. No deja que salgas mal de su silla — punto. El skin fade es de otro planeta. Ya ni me molesto en buscar otro lado." },
+  { name: "Diego Vargas", handle: "@_diegovrg", initials: "DV", when: "hace 1 mes", stars: 5,
+    text: "Pedí un diseño que vi en una foto cualquiera y Chris lo clavó mejor que el original. Buena música, buena conversación, salí parecido a una estrella de cine." },
+  { name: "Tyrone Brooks", handle: "@ty.brooks", initials: "TB", when: "hace 3 semanas", stars: 5,
+    text: "El afeitado con toalla caliente vale cada centavo. Es el único lugar en Oak Cliff donde me siento como si estuviera en una barbería de los 50 pero sin lo viejito." },
+  { name: "Andrés Mendoza", handle: "@andresmza", initials: "AM", when: "hace 4 días", stars: 5,
+    text: "Vine a Dallas por trabajo, le pedí cita el mismo día, me la dio. Mejor corte que me he hecho en 2 años. Si vivo aquí me cambio de barbero ya." },
+  { name: "Kevin Nguyen", handle: "@kevn.n", initials: "KN", when: "hace 6 días", stars: 5,
+    text: "El lugar tiene alma. No es un Supercuts disfrazado, es una barbería real. Chris te trata como cliente de toda la vida desde la primera vez." },
+];
+
+const HOURS = [
+  { day: "Lunes",     range: "9:00 AM — 7:00 PM", open: true },
+  { day: "Martes",    range: "9:00 AM — 7:00 PM", open: true },
+  { day: "Miércoles", range: "9:00 AM — 7:00 PM", open: true },
+  { day: "Jueves",    range: "9:00 AM — 7:00 PM", open: true },
+  { day: "Viernes",   range: "9:00 AM — 7:00 PM", open: true },
+  { day: "Sábado",    range: "10:00 AM — 5:00 PM", open: true },
+  { day: "Domingo",   range: "Cerrado",            open: false },
+];
+
+// ─── ICONS ──────────────────────────────────────────────────────────────────
+const Icon = ({ name, size = 18, stroke = 1.6, style: extraStyle, ...rest }) => {
+  const common = {
+    width: size, height: size, viewBox: "0 0 24 24", fill: "none",
+    stroke: "currentColor", strokeWidth: stroke, strokeLinecap: "round", strokeLinejoin: "round",
+    style: extraStyle,
+    ...rest,
+  };
+  switch (name) {
+    case "scissors":
+      return (<svg {...common}><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>);
+    case "razor":
+      return (<svg {...common}><path d="M4 4l8 8"/><path d="M2 6l4-4 4 4-4 4z"/><rect x="11" y="11" width="9" height="3" rx="1" transform="rotate(45 15.5 12.5)"/></svg>);
+    case "clock":
+      return (<svg {...common}><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>);
+    case "phone":
+      return (<svg {...common}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>);
+    case "map":
+      return (<svg {...common}><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>);
+    case "instagram":
+      return (<svg {...common}><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>);
+    case "whatsapp":
+      return (<svg {...common}><path d="M21 12a9 9 0 1 1-3.4-7.05L21 4l-1.1 3.9A9 9 0 0 1 21 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 .5a3 3 0 0 1-2-2l.5-1-1-2L9 9.5z"/></svg>);
+    case "calendar":
+      return (<svg {...common}><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>);
+    case "check":
+      return (<svg {...common}><polyline points="20 6 9 17 4 12"/></svg>);
+    case "arrow":
+      return (<svg {...common}><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>);
+    case "arrow-down":
+      return (<svg {...common}><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>);
+    case "star":
+      return (<svg {...common} fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>);
+    case "plus":
+      return (<svg {...common}><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>);
+    case "x":
+      return (<svg {...common}><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>);
+    case "menu":
+      return (<svg {...common}><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>);
+    case "sun":
+      return (<svg {...common}><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>);
+    case "moon":
+      return (<svg {...common}><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>);
+    case "upload":
+      return (<svg {...common}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>);
+    case "machine":
+      return (<svg {...common}><rect x="3" y="9" width="14" height="9" rx="1"/><path d="M17 11h3v5h-3"/><path d="M5 9V5h10v4"/><line x1="3" y1="18" x2="17" y2="18"/></svg>);
+    default: return null;
+  }
+};
+
+// ─── NAV ────────────────────────────────────────────────────────────────────
+const NAV_ITEMS = [
+  { label: "Estudio",   href: "#about" },
+  { label: "Servicios", href: "#services" },
+  { label: "Reservar",  href: "#booking" },
+  { label: "Galería",   href: "#gallery" },
+  { label: "Reseñas",   href: "#reviews" },
+  { label: "Contacto",  href: "#contact" },
+];
+
+function Nav({ theme, onTheme }) {
+  const [scrolled, setScrolled] = React.useState(false);
+  const [open, setOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const goTo = (href) => (e) => {
+    e.preventDefault();
+    setOpen(false);
+    const el = document.querySelector(href);
+    if (el) window.scrollTo({ top: el.offsetTop - 70, behavior: "smooth" });
+  };
+
+  const barStyle = {
+    position: "fixed", top: 0, left: 0, right: 0,
+    zIndex: 100,
+    padding: scrolled ? "12px 48px" : "18px 48px",
+    display: "flex", alignItems: "center", justifyContent: "space-between",
+    transition: "background-color .3s ease, border-color .3s ease, padding .3s ease",
+    borderBottom: scrolled ? "1px solid var(--line)" : "1px solid transparent",
+    background: scrolled ? "color-mix(in oklab, var(--bg) 90%, transparent)" : "transparent",
+    backdropFilter: scrolled ? "blur(14px) saturate(140%)" : "none",
+    WebkitBackdropFilter: scrolled ? "blur(14px) saturate(140%)" : "none",
+  };
+
+  return (
+    <>
+      <nav style={barStyle}>
+        <a href="#top" onClick={goTo("#top")} style={{ display:"flex", alignItems:"center", gap:12, fontFamily:"var(--display)", fontSize:22, letterSpacing:".14em", color:"var(--ink)" }}>
+          <div style={{ width:36, height:36, border:"1px solid var(--gold)", color:"var(--gold)", display:"grid", placeItems:"center", fontFamily:"var(--display)", fontSize:16, letterSpacing:".05em" }}>ST</div>
+          <div style={{ display:"flex", flexDirection:"column", lineHeight:1 }}>
+            <span>ST·MACHINE</span>
+            <span style={{ fontSize:9, letterSpacing:".3em", color:"var(--ink-3)", marginTop:4, fontFamily:"var(--sans)", fontWeight:500 }}>BARBER STUDIO</span>
+          </div>
+        </a>
+
+        <div className="nav-desktop" style={{ display:"flex", alignItems:"center", gap:36, fontSize:12, letterSpacing:".18em", textTransform:"uppercase", fontWeight:500, color:"var(--ink-2)" }}>
+          {NAV_ITEMS.map(item => (
+            <a key={item.href} href={item.href} onClick={goTo(item.href)}
+               style={{ transition:"color .2s ease", cursor:"pointer" }}
+               onMouseEnter={e => e.currentTarget.style.color = "var(--gold)"}
+               onMouseLeave={e => e.currentTarget.style.color = "var(--ink-2)"}>
+              {item.label}
+            </a>
+          ))}
+        </div>
+
+        <div style={{ display:"flex", alignItems:"center", gap:14 }}>
+          <button onClick={onTheme}
+            style={{ width:40, height:40, display:"grid", placeItems:"center", border:"1px solid var(--line-2)", color:"var(--ink-2)", transition:"all .2s ease" }}
+            aria-label="Cambiar tema"
+            onMouseEnter={e => { e.currentTarget.style.borderColor="var(--gold)"; e.currentTarget.style.color="var(--gold)"; }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor="var(--line-2)"; e.currentTarget.style.color="var(--ink-2)"; }}>
+            <Icon name={theme === "dark" ? "sun" : "moon"} size={16} />
+          </button>
+          <a href="#booking" onClick={goTo("#booking")} className="nav-cta-desktop"
+             style={{ padding:"12px 22px", background:"var(--gold)", color:"#0a0a0a", fontSize:11, letterSpacing:".22em", textTransform:"uppercase", fontWeight:700, border:"1px solid var(--gold)", transition:"all .2s ease" }}
+             onMouseEnter={e => e.currentTarget.style.background="var(--gold-2)"}
+             onMouseLeave={e => e.currentTarget.style.background="var(--gold)"}>
+            Reservar
+          </a>
+          <button className="nav-burger" onClick={() => setOpen(true)}
+            style={{ width:40, height:40, display:"none", placeItems:"center", border:"1px solid var(--line-2)", color:"var(--ink-2)" }}
+            aria-label="Menú">
+            <Icon name="menu" size={18} />
+          </button>
+        </div>
+      </nav>
+
+      {open && (
+        <div style={{ position:"fixed", inset:0, zIndex:200, background:"var(--bg)", padding:24, display:"flex", flexDirection:"column" }}>
+          <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+            <div style={{ display:"flex", alignItems:"center", gap:12, fontFamily:"var(--display)", fontSize:22, letterSpacing:".14em" }}>
+              <div style={{ width:36, height:36, border:"1px solid var(--gold)", color:"var(--gold)", display:"grid", placeItems:"center", fontFamily:"var(--display)", fontSize:16 }}>ST</div>
+              <span>ST·MACHINE</span>
+            </div>
+            <button onClick={() => setOpen(false)} style={{ width:40, height:40, display:"grid", placeItems:"center", border:"1px solid var(--line-2)", color:"var(--ink-2)" }} aria-label="Cerrar">
+              <Icon name="x" size={18} />
+            </button>
+          </div>
+          <div style={{ flex:1, display:"flex", flexDirection:"column", justifyContent:"center", gap:28 }}>
+            {NAV_ITEMS.map(item => (
+              <a key={item.href} href={item.href} onClick={goTo(item.href)}
+                 style={{ fontFamily:"var(--display)", fontSize:44, letterSpacing:".04em", textTransform:"uppercase", color:"var(--ink)" }}>
+                {item.label}
+              </a>
+            ))}
+          </div>
+          <a href="#booking" onClick={goTo("#booking")} className="btn btn--block">Reservar cita <Icon name="arrow" size={14} /></a>
+        </div>
+      )}
+
+      <style>{`
+        @media (max-width: 980px) {
+          .nav-desktop { display: none !important; }
+          .nav-cta-desktop { display: none !important; }
+          .nav-burger { display: grid !important; }
+        }
+        @media (max-width: 720px) {
+          nav { padding: 14px 18px !important; }
+        }
+      `}</style>
+    </>
+  );
+}
+
+// ─── HERO ───────────────────────────────────────────────────────────────────
+function Hero() {
+  return (
+    <section id="top" style={{ position:"relative", minHeight:"100vh", overflow:"hidden", paddingTop:110, paddingBottom:60, display:"flex", flexDirection:"column" }}>
+      <div style={{ position:"absolute", inset:0, backgroundImage:"url('https://images.unsplash.com/photo-1599351431613-18ef1fdd27e3?w=2000&q=85&auto=format&fit=crop')", backgroundSize:"cover", backgroundPosition:"center 30%", filter:"brightness(.45) contrast(1.05) saturate(.85)", zIndex:0 }} />
+      <div style={{ position:"absolute", inset:0, background:"radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,.55) 75%, rgba(0,0,0,.85) 100%)", zIndex:1 }} />
+      <div style={{ position:"absolute", top:0, left:0, right:0, height:200, background:"linear-gradient(to bottom, var(--bg), transparent)", zIndex:1 }} />
+      <div style={{ position:"absolute", bottom:0, left:0, right:0, height:220, background:"linear-gradient(to top, var(--bg), transparent)", zIndex:1 }} />
+
+      <div style={{ position:"relative", zIndex:2, flex:1, display:"flex", flexDirection:"column", justifyContent:"center", padding:"0 48px", maxWidth:1280, margin:"0 auto", width:"100%" }}>
+        <div className="hero-toprow" style={{ display:"flex", justifyContent:"space-between", alignItems:"center", color:"#f5f1e8", fontSize:11, letterSpacing:".25em", textTransform:"uppercase", marginBottom:80, opacity:.7 }}>
+          <span>EST. 2019 · OAK CLIFF</span>
+          <span style={{ display:"inline-flex", alignItems:"center", gap:10, padding:"8px 14px", border:"1px solid rgba(245,241,232,.25)", fontSize:10, letterSpacing:".24em" }}>
+            <span style={{ width:7, height:7, borderRadius:"50%", background:"#6aa55a", boxShadow:"0 0 8px #6aa55a", animation:"pulse 2s ease-in-out infinite", display:"inline-block" }} />
+            Atendiendo hoy hasta las 7pm
+          </span>
+        </div>
+
+        <h1 style={{ fontFamily:"var(--display)", color:"#f5f1e8", fontSize:"clamp(78px, 13vw, 220px)", lineHeight:.88, letterSpacing:".005em", textTransform:"uppercase", fontWeight:400, margin:0 }}>
+          ST·MACHINE
+          <br />
+          <span style={{ color:"transparent", WebkitTextStroke:"1.5px #c8a35b", fontStyle:"italic", fontFamily:"var(--serif)", fontWeight:400, fontSize:".88em", paddingLeft:".15em" }}>barber studio</span>
+        </h1>
+
+        <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-end", marginTop:64, gap:40, flexWrap:"wrap" }}>
+          <div style={{ maxWidth:480, color:"#f5f1e8" }}>
+            <span className="eyebrow">Cortes que mandan</span>
+            <p style={{ fontSize:18, lineHeight:1.5, fontWeight:300, color:"rgba(245,241,232,.78)", marginTop:16, fontFamily:"var(--sans)" }}>
+              Once años con la máquina en la mano.<br/>
+              Skin fades, beard sculpts, line-ups y un par de historias buenas. Oak Cliff, Dallas — silla número uno.
+            </p>
+            <div style={{ display:"flex", gap:14, marginTop:28, flexWrap:"wrap" }}>
+              <a href="#booking" className="btn"
+                 onClick={e => { e.preventDefault(); const el=document.querySelector("#booking"); if(el) window.scrollTo({top:el.offsetTop-70,behavior:"smooth"}); }}>
+                Reservar cita <Icon name="arrow" size={14} />
+              </a>
+              <a href="#services" className="btn btn--ghost"
+                 onClick={e => { e.preventDefault(); const el=document.querySelector("#services"); if(el) window.scrollTo({top:el.offsetTop-70,behavior:"smooth"}); }}>
+                Ver servicios
+              </a>
+            </div>
+          </div>
+
+          <div className="hero-meta" style={{ display:"flex", gap:32, alignItems:"flex-end", color:"#f5f1e8" }}>
+            {[["Experiencia","11 AÑOS"],["Cortes","9.4K+"],["Rating","4.9 ★"]].map(([label,val]) => (
+              <div key={label}>
+                <div style={{ fontSize:11, letterSpacing:".2em", textTransform:"uppercase", color:"rgba(245,241,232,.55)" }}>{label}</div>
+                <div style={{ fontFamily:"var(--display)", fontSize:36, color:"#c8a35b", letterSpacing:".04em", marginTop:6, lineHeight:1 }}>{val}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="hero-bottombar" style={{ position:"absolute", left:0, right:0, bottom:24, zIndex:2, display:"flex", justifyContent:"space-between", alignItems:"center", padding:"0 48px", fontSize:10, letterSpacing:".25em", textTransform:"uppercase", color:"rgba(245,241,232,.5)" }}>
+        <span>418 N Bishop Ave · Dallas, TX</span>
+        <span style={{ display:"flex", alignItems:"center", gap:10, color:"rgba(245,241,232,.6)" }}>scroll <Icon name="arrow-down" size={12} /></span>
+        <span>★ ★ ★ ★ ★  ·  214 reseñas</span>
+      </div>
+
+      <style>{`
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+        @media (max-width: 720px) {
+          .hero-toprow { font-size: 9px !important; gap: 12px; flex-wrap: wrap; }
+          .hero-meta { gap: 18px !important; }
+          .hero-bottombar { padding: 0 18px !important; font-size: 9px !important; flex-wrap: wrap; gap: 8px; justify-content: center; text-align: center; }
+        }
+      `}</style>
+    </section>
+  );
+}
+
+// ─── ABOUT ──────────────────────────────────────────────────────────────────
+function About() {
+  return (
+    <section id="about" className="section reveal" style={{ background:"var(--bg)", position:"relative" }}>
+      <div className="container">
+        <div className="about-grid" style={{ display:"grid", gridTemplateColumns:"1.05fr 1fr", gap:80, alignItems:"center" }}>
+          <div style={{ position:"relative" }} className="about-photo">
+            <div style={{ position:"absolute", top:-14, left:-14, fontFamily:"var(--display)", fontSize:80, color:"var(--gold)", lineHeight:1, letterSpacing:0 }}>01</div>
+            <div style={{ position:"relative", aspectRatio:"4/5", overflow:"hidden", background:"var(--bg-2)" }}>
+              <img src={BARBER.photo} alt={BARBER.fullName} style={{ width:"100%", height:"100%", objectFit:"cover", filter:"contrast(1.05) saturate(.92)" }} />
+              <div style={{ position:"absolute", top:24, right:24, padding:"10px 14px", background:"rgba(10,10,10,.7)", backdropFilter:"blur(6px)", color:"#f5f1e8", fontSize:10, letterSpacing:".22em", fontWeight:600, textTransform:"uppercase", border:"1px solid rgba(200,163,91,.4)" }}>
+                <Icon name="machine" size={11} style={{ verticalAlign:"middle", marginRight:6 }}/>{BARBER.years} años en la silla
+              </div>
+              <div style={{ position:"absolute", bottom:24, left:24, background:"var(--bg)", color:"var(--ink)", padding:"14px 20px", fontFamily:"var(--display)", fontSize:18, letterSpacing:".08em", border:"1px solid var(--gold)" }}>{BARBER.fullName}</div>
+            </div>
+          </div>
+
+          <div>
+            <span className="eyebrow">El barbero · 02</span>
+            <h2 style={{ fontFamily:"var(--display)", fontSize:"clamp(48px, 7vw, 96px)", lineHeight:.92, letterSpacing:".01em", textTransform:"uppercase", color:"var(--ink)", margin:"20px 0 8px" }}>
+              Christopher,<br/>la mano detrás<br/>de la máquina.
+            </h2>
+            <div style={{ fontFamily:"var(--serif)", fontStyle:"italic", fontSize:22, color:"var(--gold)", fontWeight:400, marginBottom:28 }}>{BARBER.alias}</div>
+
+            {BARBER.bio.map((p, i) => (
+              <p key={i} style={{ fontSize:16, lineHeight:1.7, color:"var(--ink-2)", marginBottom:18, maxWidth:560 }}>{p}</p>
+            ))}
+
+            <div style={{ display:"grid", gridTemplateColumns:"repeat(2, 1fr)", gap:12, marginTop:36 }}>
+              {BARBER.specialties.map(s => (
+                <div key={s} style={{ padding:"14px 16px", border:"1px solid var(--line)", background:"var(--bg-2)", fontSize:11, letterSpacing:".18em", textTransform:"uppercase", color:"var(--ink-2)", display:"flex", alignItems:"center", gap:10 }}>
+                  <span style={{ width:4, height:4, background:"var(--gold)", flexShrink:0, display:"inline-block" }}/> {s}
+                </div>
+              ))}
+            </div>
+
+            <div style={{ marginTop:36, paddingTop:28, borderTop:"1px solid var(--line)", display:"flex", flexDirection:"column", gap:8 }}>
+              {BARBER.certs.map(c => (
+                <div key={c} style={{ display:"flex", alignItems:"center", gap:14, fontSize:12, color:"var(--ink-3)", letterSpacing:".05em" }}>
+                  <Icon name="check" size={12} style={{ color:"var(--gold)" }} /> {c}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <style>{`@media (max-width: 900px) { .about-grid { grid-template-columns: 1fr !important; gap: 48px !important; } }`}</style>
+    </section>
+  );
+}
+
+// ─── SERVICES ───────────────────────────────────────────────────────────────
+function Services() {
+  const [hover, setHover] = React.useState(null);
+  const goBook = (id) => (e) => {
+    e.preventDefault();
+    window.dispatchEvent(new CustomEvent("stm:book", { detail: { service: id } }));
+    const el = document.querySelector("#booking");
+    if (el) window.scrollTo({ top: el.offsetTop - 70, behavior: "smooth" });
+  };
+  return (
+    <section id="services" className="section reveal" style={{ background:"var(--bg-2)", borderTop:"1px solid var(--line)", borderBottom:"1px solid var(--line)" }}>
+      <div className="container">
+        <div className="svc-header" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:60, alignItems:"end", marginBottom:72 }}>
+          <div>
+            <span className="eyebrow">El menú · 03</span>
+            <h2 style={{ fontFamily:"var(--display)", fontSize:"clamp(56px, 8vw, 120px)", lineHeight:.9, letterSpacing:".01em", textTransform:"uppercase", color:"var(--ink)", margin:"16px 0 0" }}>
+              Servicios<br/><em style={{ fontFamily:"var(--serif)", fontStyle:"italic", color:"var(--gold)", fontWeight:400 }}>& precios</em>
+            </h2>
+          </div>
+          <p style={{ fontSize:16, lineHeight:1.6, color:"var(--ink-2)", maxWidth:420, paddingBottom:12 }}>
+            Sin trucos, sin letra chica. Precios claros, tiempo real, y trabajo que se respeta. Reservás el servicio que querés y yo me encargo del resto.
+          </p>
+        </div>
+
+        <div style={{ borderTop:"1px solid var(--line)" }}>
+          {SERVICES.map((s, i) => (
+            <div key={s.id}
+                 onClick={goBook(s.id)}
+                 onMouseEnter={() => setHover(s.id)}
+                 onMouseLeave={() => setHover(null)}
+                 className="svc-row"
+                 style={{ display:"grid", gridTemplateColumns:"60px 1.4fr 1fr 110px 130px", alignItems:"center", gap:24, padding: hover===s.id ? "32px 0 32px 16px" : "32px 0", borderBottom:"1px solid var(--line)", transition:"background-color .25s ease, padding .25s ease", cursor:"pointer", background: hover===s.id ? "color-mix(in oklab, var(--gold) 6%, transparent)" : "transparent" }}>
+              <div style={{ fontFamily:"var(--display)", fontSize:22, color:"var(--ink-3)", letterSpacing:".05em" }}>0{i+1}</div>
+              <div style={{ fontFamily:"var(--display)", fontSize:32, letterSpacing:".03em", color:"var(--ink)", textTransform:"uppercase", display:"flex", alignItems:"center", gap:14 }}>
+                {s.name}
+                {s.popular && <span style={{ fontFamily:"var(--sans)", fontSize:9, letterSpacing:".2em", color:"var(--gold)", border:"1px solid var(--gold)", padding:"3px 8px", fontWeight:700 }}>POPULAR</span>}
+              </div>
+              <div style={{ fontSize:14, lineHeight:1.5, color:"var(--ink-2)" }}>{s.desc}</div>
+              <div style={{ display:"flex", alignItems:"center", gap:8, color:"var(--ink-3)", fontSize:13, letterSpacing:".05em" }}>
+                <Icon name="clock" size={14} /> {s.duration} min
+              </div>
+              <div style={{ fontFamily:"var(--display)", fontSize:36, color:"var(--gold)", letterSpacing:".02em", textAlign:"right" }}>
+                ${s.price}<span style={{ fontFamily:"var(--sans)", fontSize:12, color:"var(--ink-3)", fontWeight:500, marginLeft:4 }}>USD</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ marginTop:48, display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:24, fontSize:12, color:"var(--ink-3)", letterSpacing:".05em" }}>
+          <span>Cash, Apple Pay, Venmo, Zelle. Tip al barbero, no al cajero.</span>
+          <span>Cancelaciones con 4hs de aviso · No-show: $15</span>
+        </div>
+      </div>
+      <style>{`
+        @media (max-width: 900px) {
+          .svc-header { grid-template-columns: 1fr !important; gap: 24px !important; }
+          .svc-row { grid-template-columns: 40px 1fr auto !important; grid-template-areas: "num name price" "num desc desc" "num dur dur" !important; row-gap: 8px !important; }
+          .svc-row > :nth-child(1) { grid-area: num; }
+          .svc-row > :nth-child(2) { grid-area: name; font-size: 22px !important; }
+          .svc-row > :nth-child(3) { grid-area: desc; }
+          .svc-row > :nth-child(4) { grid-area: dur; }
+          .svc-row > :nth-child(5) { grid-area: price; font-size: 26px !important; }
+        }
+      `}</style>
+    </section>
+  );
+}
+
+// ─── BOOKING ────────────────────────────────────────────────────────────────
+const STEPS = ["Servicio", "Fecha", "Hora", "Datos"];
+const MONTHS_ES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const DAYS_ES = ["L","M","X","J","V","S","D"];
+const DAYS_FULL = ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+
+function takenForDate(date) {
+  const seed = date.getFullYear() * 10000 + (date.getMonth()+1) * 100 + date.getDate();
+  return (slotIdx) => {
+    let x = (seed * (slotIdx+1) * 9301 + 49297) % 233280;
+    return (x / 233280) < 0.35;
+  };
+}
+
+function buildSlots(date) {
+  const dow = date.getDay();
+  if (dow === 0) return [];
+  let start = 9, end = 19;
+  if (dow === 6) { start = 10; end = 17; }
+  const slots = [];
+  for (let h = start; h < end; h++) {
+    for (let m = 0; m < 60; m += 30) {
+      const hh = h % 12 === 0 ? 12 : h % 12;
+      const ampm = h < 12 ? "AM" : "PM";
+      slots.push(`${hh}:${m.toString().padStart(2,"0")} ${ampm}`);
+    }
+  }
+  return slots;
+}
+
+function Booking() {
+  const [step, setStep] = React.useState(0);
+  const [serviceId, setServiceId] = React.useState(null);
+  const [monthOffset, setMonthOffset] = React.useState(0);
+  const [date, setDate] = React.useState(null);
+  const [slot, setSlot] = React.useState(null);
+  const [form, setForm] = React.useState({ name: "", phone: "", email: "", notes: "" });
+  const [done, setDone] = React.useState(false);
+
+  React.useEffect(() => {
+    const h = (e) => { setServiceId(e.detail.service); setStep(1); setDone(false); };
+    window.addEventListener("stm:book", h);
+    return () => window.removeEventListener("stm:book", h);
+  }, []);
+
+  const today = new Date(); today.setHours(0,0,0,0);
+  const monthDate = new Date(today.getFullYear(), today.getMonth() + monthOffset, 1);
+  const firstDow = (monthDate.getDay() + 6) % 7;
+  const daysInMonth = new Date(monthDate.getFullYear(), monthDate.getMonth()+1, 0).getDate();
+  const cells = [];
+  for (let i = 0; i < firstDow; i++) cells.push(null);
+  for (let d = 1; d <= daysInMonth; d++) cells.push(new Date(monthDate.getFullYear(), monthDate.getMonth(), d));
+
+  const service = SERVICES.find(s => s.id === serviceId);
+  const slots = date ? buildSlots(date) : [];
+  const isTaken = date ? takenForDate(date) : () => false;
+
+  const valid = {
+    0: serviceId !== null,
+    1: date !== null,
+    2: slot !== null,
+    3: form.name.trim() && form.phone.trim() && /\S+@\S+\.\S+/.test(form.email),
+  };
+
+  const next = () => valid[step] && setStep(s => Math.min(s+1, 3));
+  const back = () => setStep(s => Math.max(s-1, 0));
+  const confirm = () => valid[3] && setDone(true);
+
+  const stepValues = [
+    service ? service.name : null,
+    date ? `${DAYS_FULL[(date.getDay()+6)%7]} ${date.getDate()} ${MONTHS_ES[date.getMonth()].slice(0,3)}` : null,
+    slot,
+    form.name || null,
+  ];
+
+  const inputStyle = { background:"var(--bg)", border:"1px solid var(--line)", padding:"14px 16px", color:"var(--ink)", fontSize:14, transition:"border-color .2s ease", outline:"none", width:"100%" };
+
+  return (
+    <section id="booking" className="section reveal" style={{ background:"var(--bg)", position:"relative" }}>
+      <div className="container">
+        <div className="bk-head" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:60, marginBottom:60, alignItems:"end" }}>
+          <div>
+            <span className="eyebrow">Reservar · 04</span>
+            <h2 style={{ fontFamily:"var(--display)", fontSize:"clamp(48px, 7vw, 96px)", lineHeight:.92, textTransform:"uppercase", color:"var(--ink)", margin:"16px 0 0", letterSpacing:".01em" }}>
+              Agarrá<br/><em style={{ fontFamily:"var(--serif)", fontStyle:"italic", color:"var(--gold)", fontWeight:400 }}>tu silla.</em>
+            </h2>
+          </div>
+          <p style={{ fontSize:15, lineHeight:1.6, color:"var(--ink-2)", maxWidth:440, paddingBottom:12 }}>
+            Cuatro pasos. Treinta segundos. Recibís confirmación por SMS y un recordatorio el día anterior. Si necesitás cambiar la cita, respondés al mensaje.
+          </p>
+        </div>
+
+        <div className="bk-shell" style={{ border:"1px solid var(--line)", background:"var(--bg-2)", display:"grid", gridTemplateColumns:"320px 1fr", minHeight:620 }}>
+          <aside className="bk-side" style={{ padding:36, background:"var(--bg-3)", borderRight:"1px solid var(--line)", display:"flex", flexDirection:"column" }}>
+            <div className="eyebrow">Tu cita</div>
+            <h3 style={{ fontFamily:"var(--display)", fontSize:36, letterSpacing:".03em", textTransform:"uppercase", color:"var(--ink)", lineHeight:.95, margin:"12px 0 20px" }}>Reserva<br/>en vivo</h3>
+            <div style={{ display:"flex", flexDirection:"column", gap:18, marginTop:24 }}>
+              {STEPS.map((s, i) => {
+                const isDone = i < step || (i === step && done);
+                const isActive = i === step && !done;
+                const numStyle = {
+                  width:26, height:26, flexShrink:0, display:"grid", placeItems:"center",
+                  fontSize:11, fontWeight:600, fontFamily:"var(--sans)",
+                  border: isDone ? "1px solid var(--gold)" : isActive ? "1px solid var(--gold)" : "1px solid var(--line-2)",
+                  background: isActive ? "var(--gold)" : "transparent",
+                  color: isActive ? "#0a0a0a" : isDone ? "var(--gold)" : "var(--ink-3)",
+                };
+                return (
+                  <div key={s} style={{ display:"flex", alignItems:"flex-start", gap:14 }}>
+                    <div style={numStyle}>{isDone ? <Icon name="check" size={12}/> : i+1}</div>
+                    <div style={{ flex:1 }}>
+                      <div style={{ fontSize:11, letterSpacing:".22em", textTransform:"uppercase", color: isActive || stepValues[i] ? "var(--ink)" : "var(--ink-3)" }}>{s}</div>
+                      {stepValues[i] && <div style={{ fontSize:13, color:"var(--gold)", marginTop:4, fontWeight:500 }}>{stepValues[i]}</div>}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <div style={{ marginTop:"auto", paddingTop:24, borderTop:"1px solid var(--line)", fontSize:11, color:"var(--ink-3)", letterSpacing:".05em", lineHeight:1.6 }}>
+              <strong style={{ color:"var(--ink-2)", letterSpacing:".18em", textTransform:"uppercase", fontSize:10 }}>Estudio</strong><br/>
+              418 N Bishop Ave<br/>Dallas, TX 75208<br/>
+              <a href="tel:+12145550142" style={{ color:"var(--gold)", display:"inline-block", marginTop:8 }}>(214) 555-0142</a>
+            </div>
+          </aside>
+
+          <div className="bk-body" style={{ padding:44, display:"flex", flexDirection:"column" }}>
+            {!done && (
+              <div style={{ marginBottom:28 }}>
+                <span style={{ fontSize:10, letterSpacing:".25em", textTransform:"uppercase", color:"var(--ink-3)" }}>Paso {step+1} de 4</span>
+                <h4 style={{ fontFamily:"var(--display)", fontSize:38, letterSpacing:".02em", textTransform:"uppercase", color:"var(--ink)", lineHeight:1, marginTop:8 }}>
+                  {["Elegí tu servicio","Elegí el día","Elegí la hora","Tus datos"][step]}
+                </h4>
+                <p style={{ fontSize:14, color:"var(--ink-2)", marginTop:10 }}>
+                  {["Cualquier cosa especial, lo agregamos en notas al final.","Domingos cerrado. Sábados hasta las 5pm.","Slots tachados ya están tomados.","Recibís confirmación por SMS al teléfono."][step]}
+                </p>
+              </div>
+            )}
+
+            {!done && step === 0 && (
+              <div className="bk-svc-grid" style={{ display:"grid", gridTemplateColumns:"repeat(2, 1fr)", gap:12 }}>
+                {SERVICES.map(s => (
+                  <div key={s.id} onClick={() => setServiceId(s.id)}
+                       style={{ padding:18, border: serviceId===s.id ? "1px solid var(--gold)" : "1px solid var(--line)", background: serviceId===s.id ? "color-mix(in oklab, var(--gold) 8%, var(--bg))" : "var(--bg)", cursor:"pointer", transition:"all .2s ease", display:"flex", flexDirection:"column", gap:10 }}>
+                    <div style={{ fontFamily:"var(--display)", fontSize:22, letterSpacing:".03em", textTransform:"uppercase", color:"var(--ink)" }}>{s.name}</div>
+                    <div style={{ fontSize:13, color:"var(--ink-2)", lineHeight:1.5 }}>{s.desc}</div>
+                    <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginTop:"auto", paddingTop:10 }}>
+                      <div style={{ fontSize:12, color:"var(--ink-3)", letterSpacing:".05em" }}><Icon name="clock" size={11}/> {s.duration} min</div>
+                      <div style={{ fontFamily:"var(--display)", fontSize:22, color:"var(--gold)", letterSpacing:".02em" }}>${s.price}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {!done && step === 1 && (
+              <div>
+                <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:16 }}>
+                  <button style={{ width:32, height:32, border:"1px solid var(--line-2)", display:"grid", placeItems:"center", color:"var(--ink-2)", transition:"all .2s ease" }} disabled={monthOffset===0} onClick={() => setMonthOffset(m => Math.max(0,m-1))}>
+                    <Icon name="arrow" size={14} style={{ transform:"rotate(180deg)" }}/>
+                  </button>
+                  <div style={{ fontFamily:"var(--display)", fontSize:22, letterSpacing:".05em", color:"var(--ink)" }}>
+                    {MONTHS_ES[monthDate.getMonth()]} {monthDate.getFullYear()}
+                  </div>
+                  <button style={{ width:32, height:32, border:"1px solid var(--line-2)", display:"grid", placeItems:"center", color:"var(--ink-2)", transition:"all .2s ease" }} disabled={monthOffset>=2} onClick={() => setMonthOffset(m => Math.min(2,m+1))}>
+                    <Icon name="arrow" size={14}/>
+                  </button>
+                </div>
+                <div style={{ display:"grid", gridTemplateColumns:"repeat(7, 1fr)", gap:6, marginBottom:24 }}>
+                  {DAYS_ES.map(d => <div key={d} style={{ fontSize:10, color:"var(--ink-3)", textAlign:"center", letterSpacing:".15em", textTransform:"uppercase", padding:"4px 0" }}>{d}</div>)}
+                  {cells.map((d, i) => {
+                    if (!d) return <div key={i}/>;
+                    const isPast = d < today;
+                    const isClosed = d.getDay() === 0;
+                    const isActive = date && d.getTime() === date.getTime();
+                    const disabled = isPast || isClosed;
+                    return (
+                      <div key={i} onClick={() => !disabled && (setDate(d), setSlot(null))}
+                           style={{ aspectRatio:"1", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", border:"1px solid var(--line)", cursor: disabled ? "not-allowed" : "pointer", transition:"all .2s ease", background: isActive ? "var(--gold)" : "var(--bg)", color: isActive ? "#0a0a0a" : "inherit", opacity: isPast ? .25 : isClosed && !isPast ? .35 : 1, textDecoration: isPast ? "line-through" : "none" }}>
+                        <div style={{ fontFamily:"var(--display)", fontSize:22, letterSpacing:0 }}>{d.getDate()}</div>
+                        {isClosed && !isPast && <div style={{ fontSize:9, letterSpacing:".1em", marginTop:2, opacity:.7 }}>cerrado</div>}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {!done && step === 2 && (
+              <div>
+                <div className="bk-slot-grid" style={{ display:"grid", gridTemplateColumns:"repeat(4, 1fr)", gap:8 }}>
+                  {slots.map((sl, i) => {
+                    const taken = isTaken(i);
+                    const isActive = sl === slot;
+                    return (
+                      <button key={sl} onClick={() => !taken && setSlot(sl)} disabled={taken}
+                              style={{ padding:"12px 0", textAlign:"center", border: isActive ? "1px solid var(--gold)" : "1px solid var(--line)", background: isActive ? "var(--gold)" : "var(--bg)", fontSize:13, fontWeight:500, color: isActive ? "#0a0a0a" : "var(--ink)", cursor: taken ? "not-allowed" : "pointer", transition:"all .2s ease", fontFamily:"var(--sans)", letterSpacing:".02em", opacity: taken ? .3 : 1, textDecoration: taken ? "line-through" : "none" }}>
+                        {sl}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div style={{ marginTop:20, fontSize:12, color:"var(--ink-3)", display:"flex", gap:24 }}>
+                  <span><span style={{ display:"inline-block", width:10, height:10, background:"var(--gold)", marginRight:8, verticalAlign:"middle" }}/>Disponible</span>
+                  <span><span style={{ display:"inline-block", width:10, height:10, background:"var(--bg-3)", border:"1px solid var(--line)", marginRight:8, verticalAlign:"middle" }}/>Ocupado</span>
+                </div>
+              </div>
+            )}
+
+            {!done && step === 3 && (
+              <div className="bk-form-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:18 }}>
+                {[["Nombre","text","Tu nombre","name"],["Teléfono","tel","(214) 555-0123","phone"]].map(([label, type, ph, key]) => (
+                  <div key={key} style={{ display:"flex", flexDirection:"column", gap:8 }}>
+                    <label style={{ fontSize:11, letterSpacing:".18em", textTransform:"uppercase", color:"var(--ink-3)" }}>{label}</label>
+                    <input type={type} style={inputStyle} placeholder={ph} value={form[key]}
+                           onChange={e => setForm({...form, [key]: e.target.value})}
+                           onFocus={e => e.target.style.borderColor="var(--gold)"}
+                           onBlur={e => e.target.style.borderColor="var(--line)"}/>
+                  </div>
+                ))}
+                <div style={{ display:"flex", flexDirection:"column", gap:8, gridColumn:"1 / -1" }}>
+                  <label style={{ fontSize:11, letterSpacing:".18em", textTransform:"uppercase", color:"var(--ink-3)" }}>Email</label>
+                  <input type="email" style={inputStyle} placeholder="tu@email.com" value={form.email}
+                         onChange={e => setForm({...form, email: e.target.value})}
+                         onFocus={e => e.target.style.borderColor="var(--gold)"}
+                         onBlur={e => e.target.style.borderColor="var(--line)"}/>
+                </div>
+                <div style={{ display:"flex", flexDirection:"column", gap:8, gridColumn:"1 / -1" }}>
+                  <label style={{ fontSize:11, letterSpacing:".18em", textTransform:"uppercase", color:"var(--ink-3)" }}>Notas (opcional)</label>
+                  <textarea style={{ ...inputStyle, resize:"vertical", minHeight:80 }} placeholder="Pedidos especiales, referencias…"
+                            value={form.notes} onChange={e => setForm({...form, notes: e.target.value})}
+                            onFocus={e => e.target.style.borderColor="var(--gold)"}
+                            onBlur={e => e.target.style.borderColor="var(--line)"}/>
+                </div>
+              </div>
+            )}
+
+            {done && (
+              <div style={{ flex:1, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", textAlign:"center", padding:40 }}>
+                <div style={{ width:72, height:72, borderRadius:"50%", border:"1.5px solid var(--gold)", color:"var(--gold)", display:"grid", placeItems:"center", marginBottom:24 }}><Icon name="check" size={32}/></div>
+                <h3 style={{ fontFamily:"var(--display)", fontSize:56, letterSpacing:".03em", textTransform:"uppercase", color:"var(--ink)", lineHeight:.95 }}>Cita confirmada.</h3>
+                <p style={{ color:"var(--ink-2)", marginTop:14, fontSize:15, maxWidth:420 }}>
+                  Te llega un SMS de confirmación a <strong style={{ color:"var(--gold)" }}>{form.phone}</strong>.<br/>
+                  Nos vemos pronto, {form.name.split(" ")[0]}.
+                </p>
+                <div style={{ marginTop:28, padding:22, background:"var(--bg-3)", border:"1px solid var(--gold)", width:"100%", maxWidth:460, textAlign:"left" }}>
+                  {[["Servicio", `${service.name} · $${service.price}`], ["Fecha", `${DAYS_FULL[(date.getDay()+6)%7]} ${date.getDate()} ${MONTHS_ES[date.getMonth()]}`], ["Hora", slot], ["Barbero", "Christopher"]].map(([k,v], idx, arr) => (
+                    <div key={k} style={{ display:"flex", justifyContent:"space-between", padding:"10px 0", borderBottom: idx < arr.length-1 ? "1px solid var(--line)" : "none", fontSize:13 }}>
+                      <span style={{ color:"var(--ink-3)" }}>{k}</span><span><strong>{v}</strong></span>
+                    </div>
+                  ))}
+                </div>
+                <button className="btn btn--ghost" style={{ marginTop:24 }}
+                        onClick={() => { setDone(false); setStep(0); setServiceId(null); setDate(null); setSlot(null); setForm({name:"",phone:"",email:"",notes:""}); }}>
+                  Reservar otra cita
+                </button>
+              </div>
+            )}
+
+            {!done && (
+              <div style={{ marginTop:"auto", paddingTop:28, display:"flex", justifyContent:"space-between", alignItems:"center", gap:16 }}>
+                <button onClick={back} disabled={step===0} className="btn btn--ghost" style={{ opacity: step===0 ? .35 : 1 }}>Atrás</button>
+                <div style={{ fontSize:11, color:"var(--ink-3)", letterSpacing:".15em", textTransform:"uppercase" }}>
+                  {service && `${service.name} · $${service.price}`}
+                </div>
+                {step < 3 ? (
+                  <button onClick={next} disabled={!valid[step]} className="btn" style={{ opacity: valid[step] ? 1 : .4, cursor: valid[step] ? "pointer" : "not-allowed" }}>
+                    Continuar <Icon name="arrow" size={14}/>
+                  </button>
+                ) : (
+                  <button onClick={confirm} disabled={!valid[3]} className="btn" style={{ opacity: valid[3] ? 1 : .4, cursor: valid[3] ? "pointer" : "not-allowed" }}>
+                    Confirmar cita <Icon name="check" size={14}/>
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+      <style>{`
+        @media (max-width: 900px) {
+          .bk-head { grid-template-columns: 1fr !important; gap: 24px !important; }
+          .bk-shell { grid-template-columns: 1fr !important; }
+          .bk-side { border-right: none !important; border-bottom: 1px solid var(--line) !important; padding: 28px !important; }
+          .bk-body { padding: 28px !important; }
+          .bk-svc-grid { grid-template-columns: 1fr !important; }
+          .bk-slot-grid { grid-template-columns: repeat(3, 1fr) !important; }
+          .bk-form-grid { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
+    </section>
+  );
+}
+
+// ─── GALLERY ────────────────────────────────────────────────────────────────
+const GAL_TAGS = ["Todo", "Skin Fade", "Beard", "Classic", "Design", "Texture"];
+
+function Gallery() {
+  const [tab, setTab] = React.useState("Todo");
+  const [open, setOpen] = React.useState(null);
+  const [userPhotos, setUserPhotos] = React.useState([]);
+  const fileRef = React.useRef(null);
+
+  const all = [...userPhotos, ...GALLERY];
+  const shown = tab === "Todo" ? all : all.filter(p => p.tag === tab);
+
+  const onFile = (e) => {
+    Array.from(e.target.files || []).forEach(f => {
+      const reader = new FileReader();
+      reader.onload = (ev) => setUserPhotos(prev => [{ src: ev.target.result, tag: "Mio", caption: f.name, user: true }, ...prev]);
+      reader.readAsDataURL(f);
+    });
+    e.target.value = "";
+  };
+
+  return (
+    <section id="gallery" className="section reveal" style={{ background:"var(--bg-2)", borderTop:"1px solid var(--line)", borderBottom:"1px solid var(--line)" }}>
+      <div className="container">
+        <div style={{ display:"flex", justifyContent:"space-between", alignItems:"end", marginBottom:48, gap:40, flexWrap:"wrap" }}>
+          <div>
+            <span className="eyebrow">Trabajo · 05</span>
+            <h2 style={{ fontFamily:"var(--display)", fontSize:"clamp(48px, 7vw, 96px)", lineHeight:.92, letterSpacing:".01em", textTransform:"uppercase", color:"var(--ink)", margin:"16px 0 0" }}>
+              El portafolio<br/><em style={{ fontFamily:"var(--serif)", fontStyle:"italic", color:"var(--gold)", fontWeight:400 }}>en vivo.</em>
+            </h2>
+            <p style={{ fontSize:14, color:"var(--ink-2)", marginTop:14, maxWidth:480, lineHeight:1.6 }}>
+              Cortes reales, clientes reales. Subí tu foto si te gustó cómo quedó — la sumamos al feed.
+            </p>
+          </div>
+          <div style={{ display:"flex", gap:8, flexWrap:"wrap" }}>
+            {GAL_TAGS.map(t => (
+              <button key={t} onClick={() => setTab(t)}
+                      style={{ padding:"10px 16px", border: tab===t ? "1px solid var(--gold)" : "1px solid var(--line-2)", fontSize:11, letterSpacing:".18em", textTransform:"uppercase", color: tab===t ? "#0a0a0a" : "var(--ink-2)", background: tab===t ? "var(--gold)" : "transparent", cursor:"pointer", transition:"all .2s ease", fontWeight:500 }}>
+                {t}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="gal-grid" style={{ display:"grid", gridTemplateColumns:"repeat(4, 1fr)", gap:8 }}>
+          <div onClick={() => fileRef.current?.click()}
+               onMouseEnter={e => { e.currentTarget.style.borderColor="var(--gold)"; e.currentTarget.style.color="var(--gold)"; }}
+               onMouseLeave={e => { e.currentTarget.style.borderColor="var(--line-2)"; e.currentTarget.style.color="var(--ink-3)"; }}
+               style={{ aspectRatio:"1", border:"1.5px dashed var(--line-2)", background:"var(--bg-3)", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:12, cursor:"pointer", color:"var(--ink-3)", transition:"all .25s ease", textAlign:"center", padding:16 }}>
+            <Icon name="upload" size={28}/>
+            <div style={{ fontSize:11, letterSpacing:".18em", textTransform:"uppercase", fontWeight:600 }}>Subí tu corte</div>
+            <div style={{ fontSize:11, color:"var(--ink-3)", lineHeight:1.4 }}>Arrastrá o tocá<br/>JPG · PNG</div>
+            <input ref={fileRef} type="file" accept="image/*" multiple style={{ display:"none" }} onChange={onFile}/>
+          </div>
+
+          {shown.map((p, i) => (
+            <div key={i} style={{ position:"relative", aspectRatio:"1", overflow:"hidden", cursor:"pointer", background:"var(--bg-3)" }}
+                 onClick={() => setOpen(p)}
+                 onMouseEnter={e => { e.currentTarget.querySelector("img").style.transform="scale(1.05)"; e.currentTarget.querySelector(".gal-ov").style.opacity="1"; }}
+                 onMouseLeave={e => { e.currentTarget.querySelector("img").style.transform="scale(1)"; e.currentTarget.querySelector(".gal-ov").style.opacity="0"; }}>
+              <img src={p.src} alt={p.caption} style={{ width:"100%", height:"100%", objectFit:"cover", transition:"transform .6s cubic-bezier(.22,.61,.36,1), filter .3s ease" }}/>
+              <div style={{ position:"absolute", top:12, left:12, padding:"4px 8px", background:"rgba(10,10,10,.7)", backdropFilter:"blur(4px)", color:"#c8a35b", fontSize:9, letterSpacing:".18em", textTransform:"uppercase", fontWeight:600, border:"1px solid rgba(200,163,91,.3)" }}>{p.tag}</div>
+              <div className="gal-ov" style={{ position:"absolute", inset:0, background:"linear-gradient(to top, rgba(0,0,0,.85) 0%, transparent 50%)", opacity:0, transition:"opacity .3s ease", display:"flex", alignItems:"flex-end", padding:16, color:"#f5f1e8" }}>
+                <div style={{ fontSize:13, fontWeight:500 }}>{p.caption}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ marginTop:36, display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:16, paddingTop:24, borderTop:"1px solid var(--line)" }}>
+          <div style={{ display:"flex", alignItems:"center", gap:14, color:"var(--ink-2)" }}>
+            <Icon name="instagram" size={18} style={{ color:"var(--gold)" }}/>
+            <span style={{ fontSize:13 }}>Más cortes en <strong style={{ color:"var(--ink)" }}>@stmachine.barberstudio</strong></span>
+          </div>
+          <div style={{ fontSize:11, color:"var(--ink-3)", letterSpacing:".05em" }}>{all.length} cortes · actualizado esta semana</div>
+        </div>
+      </div>
+
+      {open && (
+        <div style={{ position:"fixed", inset:0, zIndex:500, background:"rgba(0,0,0,.92)", display:"flex", alignItems:"center", justifyContent:"center", padding:24 }} onClick={() => setOpen(null)}>
+          <button style={{ position:"absolute", top:24, right:24, width:44, height:44, border:"1px solid rgba(245,241,232,.3)", color:"#f5f1e8", display:"grid", placeItems:"center" }} onClick={() => setOpen(null)}>
+            <Icon name="x" size={20}/>
+          </button>
+          <img src={open.src} alt={open.caption} style={{ maxWidth:"min(90vw, 900px)", maxHeight:"85vh", objectFit:"contain" }}/>
+          <div style={{ position:"absolute", bottom:32, left:0, right:0, textAlign:"center", color:"#f5f1e8" }}>
+            <div style={{ fontFamily:"var(--display)", fontSize:24, letterSpacing:".05em", color:"var(--gold)" }}>{open.tag}</div>
+            <div style={{ fontSize:13, opacity:.7, marginTop:4 }}>{open.caption}</div>
+          </div>
+        </div>
+      )}
+      <style>{`
+        @media (max-width: 900px) { .gal-grid { grid-template-columns: repeat(3, 1fr) !important; } }
+        @media (max-width: 600px) { .gal-grid { grid-template-columns: repeat(2, 1fr) !important; } }
+      `}</style>
+    </section>
+  );
+}
+
+// ─── REVIEWS ────────────────────────────────────────────────────────────────
+function Reviews() {
+  return (
+    <section id="reviews" className="section reveal" style={{ background:"var(--bg)" }}>
+      <div className="container">
+        <div className="rev-head" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:60, alignItems:"end", marginBottom:64 }}>
+          <div>
+            <span className="eyebrow">Reseñas · 06</span>
+            <h2 style={{ fontFamily:"var(--display)", fontSize:"clamp(48px, 7vw, 96px)", lineHeight:.92, letterSpacing:".01em", textTransform:"uppercase", color:"var(--ink)", margin:"16px 0 0" }}>
+              Lo que dicen<br/><em style={{ fontFamily:"var(--serif)", fontStyle:"italic", color:"var(--gold)", fontWeight:400 }}>los clientes.</em>
+            </h2>
+          </div>
+          <div className="rev-rating" style={{ display:"flex", alignItems:"center", gap:18, paddingBottom:12 }}>
+            <div style={{ fontFamily:"var(--display)", fontSize:72, color:"var(--gold)", letterSpacing:".02em", lineHeight:1 }}>4.9</div>
+            <div>
+              <div style={{ display:"flex", gap:4, color:"var(--gold)", marginBottom:4 }}>
+                {[1,2,3,4,5].map(i => <Icon key={i} name="star" size={14}/>)}
+              </div>
+              <div style={{ color:"var(--ink-2)", fontSize:13, lineHeight:1.5 }}>
+                <strong style={{ color:"var(--ink)" }}>214 reseñas</strong> en Google<br/>
+                <span style={{ color:"var(--ink-3)" }}>97% recomienda · respuesta en 1h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="rev-grid" style={{ display:"grid", gridTemplateColumns:"repeat(3, 1fr)", gap:0, border:"1px solid var(--line)" }}>
+          {REVIEWS.slice(0,5).map((r, i) => (
+            <div key={i} style={{ padding:36, borderRight:"1px solid var(--line)", borderBottom:"1px solid var(--line)", background:"var(--bg-2)", display:"flex", flexDirection:"column", minHeight:320, transition:"background-color .2s ease" }}>
+              <div style={{ fontFamily:"var(--serif)", fontSize:60, color:"var(--gold)", lineHeight:1, marginBottom:12 }}>"</div>
+              <div style={{ display:"flex", gap:4, color:"var(--gold)", marginBottom:8 }}>
+                {Array(r.stars).fill(0).map((_,j) => <Icon key={j} name="star" size={12}/>)}
+              </div>
+              <p style={{ fontFamily:"var(--serif)", fontSize:17, fontStyle:"italic", lineHeight:1.55, color:"var(--ink)", flex:1 }}>{r.text}</p>
+              <div style={{ marginTop:24, paddingTop:20, borderTop:"1px solid var(--line)", display:"flex", alignItems:"center", gap:14 }}>
+                <div style={{ width:44, height:44, background:"var(--bg-3)", border:"1px solid var(--gold)", color:"var(--gold)", display:"grid", placeItems:"center", fontFamily:"var(--display)", fontSize:16, letterSpacing:".05em", flexShrink:0 }}>{r.initials}</div>
+                <div>
+                  <div style={{ color:"var(--ink)", fontSize:14, fontWeight:600 }}>{r.name}</div>
+                  <div style={{ color:"var(--ink-3)", fontSize:11, letterSpacing:".08em", marginTop:2 }}>{r.handle} · {r.when}</div>
+                </div>
+              </div>
+            </div>
+          ))}
+          <div style={{ padding:36, borderBottom:"1px solid var(--line)", background:"var(--bg-3)", display:"flex", flexDirection:"column", justifyContent:"center", alignItems:"flex-start", minHeight:320 }}>
+            <Icon name="star" size={32} style={{ color:"var(--gold)", marginBottom:18 }}/>
+            <h4 style={{ fontFamily:"var(--display)", fontSize:28, letterSpacing:".03em", textTransform:"uppercase", color:"var(--ink)", lineHeight:1, marginBottom:14 }}>¿Ya viniste?</h4>
+            <p style={{ color:"var(--ink-2)", fontSize:14, lineHeight:1.5, marginBottom:22 }}>
+              Dejá tu reseña en Google. Tarda 30 segundos y nos ayuda a seguir creciendo el barrio.
+            </p>
+            <a href="https://google.com" target="_blank" rel="noopener" className="btn btn--ghost" style={{ padding:"12px 18px", fontSize:11 }}>
+              Dejar reseña <Icon name="arrow" size={12}/>
+            </a>
+          </div>
+        </div>
+      </div>
+      <style>{`
+        @media (max-width: 900px) { .rev-head { grid-template-columns: 1fr !important; gap: 24px !important; } .rev-grid { grid-template-columns: repeat(2, 1fr) !important; } }
+        @media (max-width: 600px) { .rev-grid { grid-template-columns: 1fr !important; } }
+      `}</style>
+    </section>
+  );
+}
+
+// ─── LOCATION ───────────────────────────────────────────────────────────────
+function Location() {
+  const todayIdx = (new Date().getDay() + 6) % 7;
+  return (
+    <section id="contact" className="section reveal" style={{ background:"var(--bg-2)", borderTop:"1px solid var(--line)", borderBottom:"1px solid var(--line)" }}>
+      <div className="container">
+        <div className="loc-head" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:60, marginBottom:60, alignItems:"end" }}>
+          <div>
+            <span className="eyebrow">Visitanos · 07</span>
+            <h2 style={{ fontFamily:"var(--display)", fontSize:"clamp(48px, 7vw, 96px)", lineHeight:.92, textTransform:"uppercase", color:"var(--ink)", margin:"16px 0 0", letterSpacing:".01em" }}>
+              Oak Cliff,<br/><em style={{ fontFamily:"var(--serif)", fontStyle:"italic", color:"var(--gold)", fontWeight:400 }}>Bishop Arts.</em>
+            </h2>
+          </div>
+          <p style={{ fontSize:15, lineHeight:1.6, color:"var(--ink-2)", maxWidth:440, paddingBottom:12 }}>
+            En el corazón de Bishop Arts District. Estacionamiento en la calle, taquería al lado, vinilos sonando adentro.
+          </p>
+        </div>
+
+        <div className="loc-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1.1fr", gap:0, border:"1px solid var(--line)", background:"var(--bg)" }}>
+          <div style={{ padding:48, borderRight:"1px solid var(--line)" }}>
+            <span className="eyebrow">Horarios</span>
+            <h3 style={{ fontFamily:"var(--display)", fontSize:56, lineHeight:.92, letterSpacing:".02em", textTransform:"uppercase", color:"var(--ink)", margin:"16px 0 28px" }}>Cuándo<br/>venir.</h3>
+            <div>
+              {HOURS.map((h, i) => (
+                <div key={h.day} style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"14px 0", borderBottom:"1px solid var(--line)", fontSize:13 }}>
+                  <span style={{ color: i===todayIdx ? "var(--gold)" : "var(--ink-2)", fontWeight: i===todayIdx ? 600 : 400, letterSpacing:".05em" }}>
+                    {h.day} {i===todayIdx && <span style={{ fontSize:9, marginLeft:8, padding:"2px 6px", border:"1px solid var(--gold)" }}>HOY</span>}
+                  </span>
+                  <span style={{ color: i===todayIdx ? "var(--gold)" : h.open ? "var(--ink)" : "var(--ink-3)", fontFamily:"var(--sans)", fontWeight:500, textDecoration: !h.open ? "line-through" : "none" }}>
+                    {h.range}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="loc-contact-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8, marginTop:32 }}>
+              {[
+                { href:`tel:+${BUSINESS.phoneRaw}`, icon:"phone", label:"Llamar", val:BUSINESS.phone, style:{} },
+                { href:`https://wa.me/${BUSINESS.whatsapp}`, icon:"whatsapp", label:"WhatsApp", val:"Mensaje rápido", style:{ background:"color-mix(in oklab, #25D366 8%, var(--bg-2))" }, iconStyle:{ borderColor:"#25D366", color:"#25D366" }, hoverColor:"#25D366" },
+                { href:BUSINESS.instagramUrl, icon:"instagram", label:"Instagram", val:BUSINESS.instagram, style:{} },
+                { href:`mailto:${BUSINESS.email}`, icon:null, label:"Email", val:BUSINESS.email, style:{} },
+              ].map(({ href, icon, label, val, style: extraS, iconStyle, hoverColor }) => (
+                <a key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener"
+                   style={{ padding:"20px 18px", border:"1px solid var(--line)", background:"var(--bg-2)", display:"flex", alignItems:"center", gap:14, transition:"all .2s ease", cursor:"pointer", ...extraS }}
+                   onMouseEnter={e => e.currentTarget.style.borderColor=hoverColor||"var(--gold)"}
+                   onMouseLeave={e => e.currentTarget.style.borderColor="var(--line)"}>
+                  <div style={{ width:40, height:40, flexShrink:0, border:"1px solid var(--gold)", color:"var(--gold)", display:"grid", placeItems:"center", ...iconStyle }}>
+                    {icon ? <Icon name={icon} size={16}/> : <span style={{ fontSize:16, fontFamily:"var(--sans)", fontWeight:500 }}>@</span>}
+                  </div>
+                  <div>
+                    <div style={{ fontSize:10, letterSpacing:".22em", textTransform:"uppercase", color:"var(--ink-3)", marginBottom:4 }}>{label}</div>
+                    <div style={{ fontSize:14, color:"var(--ink)", fontWeight:500 }}>{val}</div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="loc-right" style={{ position:"relative", minHeight:560, overflow:"hidden", background:"#0e1410" }}>
+            <div style={{ position:"absolute", inset:0, background:"linear-gradient(rgba(15,20,17,.7), rgba(15,20,17,.7)), repeating-linear-gradient(0deg, #0e1410 0 60px, #131a15 60px 61px), repeating-linear-gradient(90deg, #0e1410 0 60px, #131a15 60px 61px)" }}/>
+            <div style={{ position:"absolute", top:"32%", left:0, right:0, height:22, background:"rgba(200,163,91,.12)", border:"1px solid rgba(200,163,91,.18)" }}/>
+            <div style={{ position:"absolute", top:"68%", left:0, right:0, height:18, background:"rgba(200,163,91,.12)", border:"1px solid rgba(200,163,91,.18)" }}/>
+            <div style={{ position:"absolute", top:0, bottom:0, left:"28%", width:22, background:"rgba(200,163,91,.12)", border:"1px solid rgba(200,163,91,.18)" }}/>
+            <div style={{ position:"absolute", top:0, bottom:0, left:"62%", width:18, background:"rgba(200,163,91,.12)", border:"1px solid rgba(200,163,91,.18)" }}/>
+            <div style={{ position:"absolute", top:0, bottom:0, left:"85%", width:14, background:"rgba(200,163,91,.12)", border:"1px solid rgba(200,163,91,.18)", opacity:.6 }}/>
+            <div style={{ position:"absolute", top:"10%", left:"10%", width:"14%", height:"18%", background:"rgba(200,163,91,.05)", border:"1px solid rgba(200,163,91,.1)" }}/>
+            <div style={{ position:"absolute", top:"40%", left:"5%", width:"20%", height:"22%", background:"rgba(200,163,91,.06)", border:"1px solid rgba(200,163,91,.1)" }}/>
+            <div style={{ position:"absolute", top:"75%", left:"35%", width:"22%", height:"15%", background:"rgba(200,163,91,.05)", border:"1px solid rgba(200,163,91,.1)" }}/>
+            <div style={{ position:"absolute", top:"8%", left:"68%", width:"14%", height:"20%", background:"rgba(200,163,91,.06)", border:"1px solid rgba(200,163,91,.1)" }}/>
+            <div style={{ position:"absolute", top:"50%", left:"50%", transform:"translate(-50%, -100%)", zIndex:3, display:"flex", flexDirection:"column", alignItems:"center", gap:4 }}>
+              <div style={{ background:"var(--bg)", color:"var(--gold)", padding:"8px 12px", fontSize:10, letterSpacing:".22em", textTransform:"uppercase", fontWeight:700, border:"1px solid var(--gold)", whiteSpace:"nowrap" }}>ST·MACHINE</div>
+              <div style={{ width:18, height:18, borderRadius:"50%", background:"var(--gold)", boxShadow:"0 0 0 6px rgba(200,163,91,.25), 0 4px 12px rgba(0,0,0,.5)", animation:"pulsePin 2.4s ease-in-out infinite" }}/>
+            </div>
+            <div style={{ position:"absolute", left:24, top:24, zIndex:4, padding:"12px 16px", background:"rgba(10,10,10,.85)", backdropFilter:"blur(8px)", border:"1px solid var(--line-2)", color:"#f5f1e8", fontSize:11, letterSpacing:".05em" }}>
+              <div style={{ fontSize:9, letterSpacing:".25em", color:"var(--gold)", fontWeight:700 }}>BISHOP ARTS DISTRICT</div>
+              <div style={{ marginTop:4, opacity:.85 }}>418 N Bishop Ave</div>
+              <div style={{ opacity:.55 }}>Dallas, TX 75208</div>
+            </div>
+            <div style={{ position:"absolute", left:24, bottom:24, zIndex:4, width:60, height:60, borderRadius:"50%", border:"1px solid rgba(200,163,91,.4)", background:"rgba(10,10,10,.6)", backdropFilter:"blur(4px)", display:"grid", placeItems:"center", color:"var(--gold)", fontFamily:"var(--display)", fontSize:14, letterSpacing:".15em" }}>N</div>
+            <a href="https://maps.google.com/?q=418+N+Bishop+Ave+Dallas+TX" target="_blank" rel="noopener"
+               className="btn" style={{ position:"absolute", right:24, bottom:24, zIndex:4 }}>
+              <Icon name="map" size={14}/> Cómo llegar
+            </a>
+          </div>
+        </div>
+      </div>
+      <style>{`
+        @keyframes pulsePin {
+          0%, 100% { box-shadow: 0 0 0 6px rgba(200,163,91,.25), 0 4px 12px rgba(0,0,0,.5); }
+          50% { box-shadow: 0 0 0 14px rgba(200,163,91,.05), 0 4px 12px rgba(0,0,0,.5); }
+        }
+        @media (max-width: 900px) {
+          .loc-head { grid-template-columns: 1fr !important; gap: 24px !important; }
+          .loc-grid { grid-template-columns: 1fr !important; }
+          .loc-grid > :first-child { border-right: none !important; border-bottom: 1px solid var(--line) !important; padding: 32px !important; }
+          .loc-right { min-height: 400px !important; }
+        }
+        @media (max-width: 500px) { .loc-contact-grid { grid-template-columns: 1fr !important; } }
+      `}</style>
+    </section>
+  );
+}
+
+// ─── FOOTER ─────────────────────────────────────────────────────────────────
+function Footer() {
+  const onLink = (sel) => (e) => {
+    e.preventDefault();
+    const el = document.querySelector(sel);
+    if (el) window.scrollTo({ top: el.offsetTop - 70, behavior: "smooth" });
+  };
+  const socialIconStyle = { width:38, height:38, border:"1px solid #2e2e2e", color:"rgba(245,241,232,.6)", display:"grid", placeItems:"center", transition:"all .2s ease" };
+  return (
+    <>
+      <footer style={{ background:"#0a0a0a", color:"#f5f1e8", padding:"80px 48px 32px", borderTop:"1px solid #1a1a1a" }}>
+        <div className="container">
+          <div style={{ fontFamily:"var(--display)", fontSize:"clamp(120px, 22vw, 360px)", letterSpacing:".01em", textTransform:"uppercase", lineHeight:.85, color:"transparent", WebkitTextStroke:"1px rgba(245,241,232,.18)", margin:"0 0 60px", textAlign:"center", userSelect:"none" }}>
+            ST·MACHINE
+          </div>
+
+          <div className="foot-cols" style={{ display:"grid", gridTemplateColumns:"1.4fr 1fr 1fr 1fr", gap:60, paddingBottom:56, borderBottom:"1px solid #1a1a1a" }}>
+            <div>
+              <div style={{ display:"flex", alignItems:"center", gap:14, marginBottom:20 }}>
+                <div style={{ width:44, height:44, border:"1px solid var(--gold)", color:"var(--gold)", display:"grid", placeItems:"center", fontFamily:"var(--display)", fontSize:18, letterSpacing:".05em" }}>ST</div>
+                <div>
+                  <div style={{ fontFamily:"var(--display)", fontSize:24, letterSpacing:".12em" }}>ST·MACHINE</div>
+                  <div style={{ fontSize:10, letterSpacing:".25em", color:"rgba(245,241,232,.4)", marginTop:4 }}>BARBER STUDIO · EST. 2019</div>
+                </div>
+              </div>
+              <p style={{ color:"rgba(245,241,232,.55)", fontSize:14, lineHeight:1.6, maxWidth:320, marginBottom:24 }}>
+                Barbería de oficio en Oak Cliff. Cortes que mandan, navaja afilada, y el mejor café del barrio mientras esperás.
+              </p>
+              <div style={{ display:"flex", gap:8 }}>
+                {[["instagram", BUSINESS.instagramUrl, true], ["whatsapp", `https://wa.me/${BUSINESS.whatsapp}`, true], ["phone", `tel:+${BUSINESS.phoneRaw}`, false]].map(([icon, href, ext]) => (
+                  <a key={icon} href={href} target={ext ? "_blank" : undefined} rel="noopener" style={socialIconStyle}
+                     onMouseEnter={e => { e.currentTarget.style.borderColor="var(--gold)"; e.currentTarget.style.color="var(--gold)"; }}
+                     onMouseLeave={e => { e.currentTarget.style.borderColor="#2e2e2e"; e.currentTarget.style.color="rgba(245,241,232,.6)"; }}>
+                    <Icon name={icon} size={16}/>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div style={{ fontSize:11, letterSpacing:".22em", textTransform:"uppercase", color:"var(--gold)", marginBottom:18, fontWeight:600 }}>Estudio</div>
+              {[["Sobre Christopher","#about"],["Servicios","#services"],["Galería","#gallery"],["Reseñas","#reviews"]].map(([label, href]) => (
+                <a key={href} href={href} onClick={onLink(href)} style={{ display:"block", fontSize:13, color:"rgba(245,241,232,.6)", marginBottom:10, transition:"color .2s ease" }}
+                   onMouseEnter={e => e.currentTarget.style.color="#f5f1e8"}
+                   onMouseLeave={e => e.currentTarget.style.color="rgba(245,241,232,.6)"}>{label}</a>
+              ))}
+            </div>
+
+            <div>
+              <div style={{ fontSize:11, letterSpacing:".22em", textTransform:"uppercase", color:"var(--gold)", marginBottom:18, fontWeight:600 }}>Reservar</div>
+              <a href="#booking" onClick={onLink("#booking")} style={{ display:"block", fontSize:13, color:"rgba(245,241,232,.6)", marginBottom:10 }}>Agendar online</a>
+              <a href={`tel:+${BUSINESS.phoneRaw}`} style={{ display:"block", fontSize:13, color:"rgba(245,241,232,.6)", marginBottom:10 }}>Llamar</a>
+              <a href={`https://wa.me/${BUSINESS.whatsapp}`} target="_blank" rel="noopener" style={{ display:"block", fontSize:13, color:"rgba(245,241,232,.6)", marginBottom:10 }}>WhatsApp</a>
+              <a href={`mailto:${BUSINESS.email}`} style={{ display:"block", fontSize:13, color:"rgba(245,241,232,.6)", marginBottom:10 }}>Email</a>
+            </div>
+
+            <div>
+              <div style={{ fontSize:11, letterSpacing:".22em", textTransform:"uppercase", color:"var(--gold)", marginBottom:18, fontWeight:600 }}>Visitanos</div>
+              <p style={{ display:"block", fontSize:13, color:"rgba(245,241,232,.6)", marginBottom:14, lineHeight:1.7 }}>
+                418 N Bishop Ave<br/>Dallas, TX 75208<br/>Bishop Arts District
+              </p>
+              <p style={{ display:"block", fontSize:13, color:"rgba(245,241,232,.6)", lineHeight:1.7 }}>
+                Lun–Vie · 9am–7pm<br/>Sáb · 10am–5pm<br/>Dom · Cerrado
+              </p>
+            </div>
+          </div>
+
+          <div style={{ paddingTop:28, display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:14, fontSize:11, color:"rgba(245,241,232,.4)", letterSpacing:".05em" }}>
+            <div>© 2026 ST Machine Barber Studio · Todos los derechos reservados</div>
+            <div style={{ display:"flex", gap:24 }}>
+              <a href="#" style={{ color:"rgba(245,241,232,.5)" }}>Privacidad</a>
+              <a href="#" style={{ color:"rgba(245,241,232,.5)" }}>Términos</a>
+              <span>Diseñado en Oak Cliff, TX</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <a href={`https://wa.me/${BUSINESS.whatsapp}?text=Hola!%20Quiero%20una%20cita`}
+         target="_blank" rel="noopener"
+         style={{ position:"fixed", bottom:24, right:24, zIndex:90, width:56, height:56, borderRadius:"50%", background:"#25D366", color:"#0a0a0a", display:"grid", placeItems:"center", boxShadow:"0 8px 24px rgba(37,211,102,.35), 0 4px 12px rgba(0,0,0,.4)", transition:"transform .25s ease" }}
+         onMouseEnter={e => { e.currentTarget.style.transform="scale(1.08)"; e.currentTarget.querySelector(".float-label").style.opacity="1"; }}
+         onMouseLeave={e => { e.currentTarget.style.transform="scale(1)"; e.currentTarget.querySelector(".float-label").style.opacity="0"; }}
+         aria-label="WhatsApp">
+        <Icon name="whatsapp" size={26}/>
+        <span className="float-label" style={{ position:"absolute", right:"calc(100% + 14px)", top:"50%", transform:"translateY(-50%)", background:"#0a0a0a", color:"#f5f1e8", fontSize:11, letterSpacing:".15em", textTransform:"uppercase", fontWeight:600, padding:"8px 12px", border:"1px solid var(--gold)", whiteSpace:"nowrap", opacity:0, pointerEvents:"none", transition:"opacity .2s ease" }}>Chat directo</span>
+      </a>
+
+      <style>{`
+        @media (max-width: 900px) { .foot-cols { grid-template-columns: 1fr 1fr !important; gap: 40px !important; } }
+        @media (max-width: 600px) { .foot-cols { grid-template-columns: 1fr !important; } }
+      `}</style>
+    </>
+  );
+}
+
+// ─── APP ────────────────────────────────────────────────────────────────────
+function App() {
+  const [theme, setTheme] = React.useState("dark");
+
+  React.useEffect(() => {
+    document.body.dataset.theme = theme;
+  }, [theme]);
+
+  React.useEffect(() => {
+    const t = setTimeout(() => {
+      const boot = document.getElementById("boot");
+      if (boot) { boot.classList.add("gone"); setTimeout(() => boot.remove(), 600); }
+    }, 800);
+    return () => clearTimeout(t);
+  }, []);
+
+  React.useEffect(() => {
+    let io;
+    const setup = () => {
+      io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
+      document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+      setTimeout(() => {
+        document.querySelectorAll(".reveal:not(.in)").forEach(el => {
+          if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("in");
+        });
+      }, 2000);
+    };
+    const t = setTimeout(setup, 100);
+    return () => { clearTimeout(t); if (io) io.disconnect(); };
+  }, []);
+
+  return (
+    <>
+      <Nav theme={theme} onTheme={() => setTheme(t => t === "dark" ? "light" : "dark")} />
+      <Hero />
+      <About />
+      <Services />
+      <Booking />
+      <Gallery />
+      <Reviews />
+      <Location />
+      <Footer />
+    </>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App />);
+</script>
+
+</body>
+</html>
